@@ -42,7 +42,7 @@ jobs:
           packages: 'platforms;android-34 build-tools;34.0.0'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Verify Chrome Extension & Web modules
         run: node scripts/validate-modules.mjs
