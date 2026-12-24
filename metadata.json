@@ -1,0 +1,6 @@
+{
+  "name": "Bikash Ultimate Research Toolkit",
+  "description": "A unified Chrome Extension and web research workspace by Bikash Ahammed featuring 18 modular tools for link research, website analysis, business intelligence, and local data management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

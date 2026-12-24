@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Advance Toolkit</title>
+  <link rel="icon" type="image/png" href="../icons/icon32.png" />
+  <link rel="stylesheet" href="../styles/theme.css?v=1.0.0" />
+  <script src="../core/theme-boot.js?v=1.0.0"></script>
+</head>
+<body>
+  <div class="app-shell settings-app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebarDrawer" class="sidebar" aria-hidden="false">
+      <div class="brand-lockup">
+        <div class="brand-lockup-left">
+          <img src="../icons/icon48.png" alt="Advance Toolkit Logo" decoding="async" />
+          <div>
+            <div class="brand-title">Advance Toolkit</div>
+            <div class="brand-sub" data-i18n="universalSettings">Universal Settings</div>
+          </div>
+        </div>
+        <button id="sidebarCloseBtn" class="btn sidebar-close-btn" type="button" title="Close Menu" aria-label="Close navigation menu"><span data-i18n="closeMenu">← Close</span></button>
+      </div>
+
+      <nav class="nav-list" aria-label="Settings Categories">
+        <div class="nav-section-label" id="navGrpWorkspace" data-i18n="workspaceGroup">Workspace</div>
+        <a class="nav-btn" href="../dashboard/dashboard.html">
+          <span class="nav-btn-inner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span data-i18n="backToDashboard">Back to Home</span>
+          </span>
+        </a>
+
+        <div class="nav-section-label" style="margin-top: 8px;" data-i18n="categoriesLabel">Settings Categories</div>
+        <button id="sidebarSettingsMenuBtn" class="nav-btn active" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span data-i18n="settingsMenuLabel">Settings Menu</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="general" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span data-i18n="catGeneral">General Settings</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="data-saver" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M13 7l-3 5h4l-3 5"/></svg>
+            <span data-i18n="catDataSaver">Data Saver</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="tools" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span data-i18n="catTools">Tool Management</span>
+          </span>
+          <span id="sidebarToolCount" class="nav-btn-count">29</span>
+        </button>
+        <button class="nav-btn" data-cat="tool-config" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span data-i18n="catToolConfig">Individual Tool Config</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="automation" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="catAutomation">Automation &amp; Workflow</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="data" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span data-i18n="catData">Data Management</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="export" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="catExport">Export &amp; Formatting</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="performance" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span data-i18n="catPerformance">Performance Settings</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="integrations" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D946EF" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span data-i18n="catIntegrations">Ai setting</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="logs" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+            <span data-i18n="catLogs">Activity Logs</span>
+          </span>
+        </button>
+        <button class="nav-btn" data-cat="developer" type="button">
+          <span class="nav-btn-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-i18n="catDeveloper">Developer Options &amp; About</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="https://www.linkedin.com/in/bikash-ahammed-b351b7443" target="_blank" rel="noopener noreferrer" class="creator-link">
+          <span>© 2026 Bikash Ahammed</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-breadcrumb">
+          <button id="sidebarOpenBtn" class="sidebar-toggle-btn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <img src="../icons/icon32.png" alt="" decoding="async" style="width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;" />
+          <span class="topbar-brand-crumb" data-i18n="settingsCrumb">Settings</span>
+          <span class="topbar-sep" aria-hidden="true">/</span>
+          <h1 id="settingsPageHeading" style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Settings Menu</h1>
+        </div>
+
+        <div class="topbar-actions" style="flex: 1; justify-content: flex-end;">
+          <div class="settings-search-host">
+            <div class="search-wrap" style="width: 100%;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="globalSettingsSearch" class="input" style="width: 100%;" type="search" placeholder="Search 28 tools, settings, IDs, features..." aria-label="Global Settings Search" />
+            </div>
+            <div id="globalSearchResults" class="settings-search-results" style="display: none;"></div>
+          </div>
+
+          <a href="../dashboard/dashboard.html" class="btn" style="white-space: nowrap;" data-i18n="homeBtn">Home</a>
+        </div>
+      </header>
+
+      <main class="content" id="settingsPanelHost"></main>
+
+      <footer class="footer">
+        <a href="https://www.linkedin.com/in/bikash-ahammed-b351b7443" target="_blank" rel="noopener noreferrer">
+          © 2026 Bikash Ahammed. All Rights Reserved.
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href="../dashboard/dashboard.html" data-i18n="returnToHome">Return to Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/bikash-ahammed-b351b7443" target="_blank" rel="noopener noreferrer" data-i18n="linkedinProfileLink">
+          Bikash Ahammed — LinkedIn Profile
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-panel" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle" style="font-size: 16px; font-weight: 700;" data-i18n="confirmModalTitle">Confirm Action</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalBody" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.55;"></p>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button id="confirmModalCancel" class="btn" type="button" data-i18n="cancelBtn">Cancel</button>
+          <button id="confirmModalAccept" class="btn btn-danger" type="button" data-i18n="confirmBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script type="module" src="./settings.js"></script>
+</body>
+</html>

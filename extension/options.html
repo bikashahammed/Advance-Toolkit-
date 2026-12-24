@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advance Toolkit — Extension API &amp; Options</title>
+    <script src="core/theme-boot.js?v=1.0.0"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(ellipse 80% 55% at 85% 10%, rgba(168, 85, 247, 0.25), transparent 60%),
+          radial-gradient(ellipse 65% 50% at 15% 88%, rgba(34, 211, 238, 0.22), transparent 60%),
+          #04081a;
+        color: #f8fafc;
+        margin: 0;
+        padding: 18px;
+        min-height: 100vh;
+      }
+      .card {
+        max-width: 680px;
+        margin: 0 auto;
+        background: rgba(9, 18, 50, 0.92);
+        border: 1.5px solid rgba(56, 189, 248, 0.42);
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.72), 0 0 28px rgba(34, 211, 238, 0.16);
+      }
+      .hero {
+        padding: 16px;
+        border-radius: 14px;
+        background: linear-gradient(125deg, #06133a 0%, #31107a 60%, #0284c7 100%);
+        border: 1px solid rgba(103, 232, 249, 0.35);
+        margin-bottom: 16px;
+      }
+      h1 { margin: 0 0 5px; font-size: 20px; font-weight: 900; }
+      h1 span { color: #22d3ee; }
+      .sub { font-size: 12.5px; color: #dbeafe; margin: 0; line-height: 1.45; }
+      .note {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        font-size: 12px;
+        color: #d1fae5;
+        line-height: 1.45;
+      }
+      label { display: block; font-size: 12px; font-weight: 700; margin: 14px 0 5px; color: #cbd5e1; }
+      input[type="text"], input[type="password"], input[type="url"], select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #050b24;
+        color: #fff;
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        font-size: 13px;
+      }
+      .hint { font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
+      .row { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 13px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 22px; }
+      button {
+        background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #9333ea 100%);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 20px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 8px 22px rgba(34, 211, 238, 0.25);
+      }
+      a { color: #22d3ee; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+      #status { font-size: 12.5px; color: #34d399; margin-top: 12px; font-weight: 600; }
+      @media (max-width: 480px) {
+        body { padding: 10px; }
+        .card { padding: 15px; }
+        button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="hero">
+        <h1>Advance Toolkit <span>Chrome Extension Setup</span></h1>
+        <p class="sub">Enter your own API keys once — saved safely inside your browser's local storage (<code>chrome.storage.local</code>). No keys are ever hardcoded inside the ZIP file.</p>
+      </div>
+
+      <div class="note">
+        <strong>Instant Use:</strong> All Free / Basic Mode tools (all 31 tools) work right after installing this ZIP as an unpacked Chrome extension. Add your own keys below only when you want AI Mode or Google Places enrichment.
+      </div>
+
+      <label for="geminiApiKey">Google Gemini API Key (Optional — For AI Mode)</label>
+      <input id="geminiApiKey" type="password" placeholder="AIza... (from Google AI Studio)" autocomplete="off" />
+      <div class="hint">Stored locally in your browser only. Never shared with third parties.</div>
+
+      <label for="apiKey">Google Places API (New) Key (Optional — For Maps AI Mode)</label>
+      <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" />
+
+      <label for="proxyUrl">Hosted Proxy Base URL (Optional)</label>
+      <input id="proxyUrl" type="url" placeholder="https://your-app-host.example" />
+
+      <label for="defaultMode">Default Data Source Mode</label>
+      <select id="defaultMode">
+        <option value="free">Free Mode (Basic)</option>
+        <option value="places">AI Mode</option>
+      </select>
+
+      <label for="defaultTarget">Default Target Business Limit</label>
+      <select id="defaultTarget">
+        <option value="125">125+</option>
+        <option value="250">250</option>
+        <option value="500">500</option>
+        <option value="1000">1,000</option>
+        <option value="1500">1,500</option>
+        <option value="2000">2,000</option>
+        <option value="2500">2,500</option>
+        <option value="3000">3,000</option>
+      </select>
+
+      <label class="row">
+        <input id="autoContacts" type="checkbox" checked />
+        <span>Auto-recover missing Phone Numbers &amp; Websites from official pages</span>
+      </label>
+      <label class="row">
+        <input id="autoSocials" type="checkbox" checked />
+        <span>Auto-extract Social Media Profiles (Facebook, Instagram, LinkedIn, Twitter/X)</span>
+      </label>
+
+      <div class="actions">
+        <a href="settings/settings.html">← Open Full Settings &amp; 14 Cosmic Themes</a>
+        <button id="saveBtn" type="button">Save Keys &amp; Options</button>
+      </div>
+      <div id="status"></div>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1226"/>
+      <stop offset="55%" stop-color="#111C3D"/>
+      <stop offset="100%" stop-color="#0B132B"/>
+    </linearGradient>
+    <linearGradient id="leftPrism" x1="26" y1="98" x2="64" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="rightPrism" x1="60" y1="26" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="crossBar" x1="40" y1="78" x2="96" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="52%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="26" stroke="url(#leftPrism)" stroke-opacity="0.45" stroke-width="2.5"/>
+  <path d="M24 98L56 26H70L40 98H24Z" fill="url(#leftPrism)"/>
+  <path d="M58 26H72L104 98H88L58 26Z" fill="url(#rightPrism)"/>
+  <path d="M40 72L92 48L98 60L45 84L40 72Z" fill="url(#crossBar)"/>
+  <circle cx="64" cy="26" r="4" fill="#E0F2FE"/>
+  <circle cx="96" cy="96" r="4.5" fill="#FBBF24"/>
+  <circle cx="30" cy="96" r="4.5" fill="#A78BFA"/>
+</svg>

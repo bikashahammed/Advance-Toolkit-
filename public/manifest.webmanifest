@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Bikash Ultimate Research Toolkit",
+  "short_name": "AdvToolkit",
+  "description": "Unified research toolkit with 31 modular tools and one-time offline module caching.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#0a1026",
+  "icons": [
+    {
+      "src": "/icons/icon48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

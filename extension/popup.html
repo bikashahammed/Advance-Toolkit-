@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Maps Business Data Extractor</title>
+    <link rel="stylesheet" href="popup.css?v=1.0.0" />
+    <script src="core/theme-boot.js?v=1.0.0"></script>
+  </head>
+  <body class="dark">
+    <div class="shell">
+      <header class="hdr">
+        <div class="hdr-left">
+          <div class="pin-badge">📍</div>
+          <div>
+            <h1>Google Maps <span>Business Data</span> Extractor</h1>
+            <p>Deep Phone &amp; Website Recovery • 23-Col Excel Sheet</p>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button id="btnOptions" type="button" class="icon-btn" title="Open Extension Options">Options</button>
+          <button id="btnSetup" type="button" class="icon-btn" title="API &amp; Proxy Setup">⚙</button>
+        </div>
+      </header>
+
+      <section id="setupDrawer" class="drawer hidden">
+        <input id="customKey" type="password" placeholder="Custom API Key (optional for ai Mode)" />
+        <input id="proxyUrl" type="url" placeholder="Proxy Base URL (optional)" />
+        <label class="soc-toggle">
+          <input id="chkAutoContacts" type="checkbox" checked />
+          <span>Auto-recover missing Phone Numbers &amp; Websites</span>
+        </label>
+        <label class="soc-toggle">
+          <input id="chkAutoSocials" type="checkbox" checked />
+          <span>Auto-scan 4 Socials (Facebook, Instagram, LinkedIn, Twitter/X)</span>
+        </label>
+        <button id="btnSaveSetup" type="button" class="save-btn">Save &amp; Sync Settings</button>
+      </section>
+
+      <main class="body">
+        <div class="source-tray">
+          <button id="modeFree" type="button" class="mode-btn active">Free Mode</button>
+          <button id="modePlaces" type="button" class="mode-btn">ai Mode</button>
+        </div>
+
+        <input id="queryInput" type="text" class="query" value="Locksmith in New York City, USA" placeholder="Paste Google Maps link or enter business search..." />
+
+        <div id="targetGrid" class="target-grid"></div>
+
+        <div class="action-row">
+          <button id="btnStart" type="button" class="start-btn">Extract Business Data →</button>
+          <button id="btnStop" type="button" class="stop-btn hidden">Stop</button>
+        </div>
+
+        <div class="action-row">
+          <button id="btnRecoverContacts" type="button" class="recover-btn">Recover Missing Phone/Site</button>
+          <button id="btnFindSocials" type="button" class="social-btn">Find Social Media Account</button>
+        </div>
+
+        <div class="prog-meta">
+          <span id="phaseText">Ready — Synced with Extension Settings.</span>
+          <strong id="pctText">0%</strong>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+
+        <div class="coverage-row">
+          <div class="cov-pill"><strong id="kPhonePct">0%</strong><span>Phone Coverage</span></div>
+          <div class="cov-pill"><strong id="kWebPct">0%</strong><span>Website Coverage</span></div>
+        </div>
+
+        <div class="kpis" style="grid-template-columns:repeat(4,1fr);">
+          <div class="kpi"><strong id="kFb">0</strong><span>Facebook</span></div>
+          <div class="kpi"><strong id="kIg">0</strong><span>Instagram</span></div>
+          <div class="kpi"><strong id="kLi">0</strong><span>LinkedIn</span></div>
+          <div class="kpi"><strong id="kTw">0</strong><span>Twitter/X</span></div>
+        </div>
+
+        <div class="exports" style="grid-template-columns:repeat(5,1fr);">
+          <button id="btnXlsx" type="button" class="ex xlsx">XLSX</button>
+          <button id="btnCsv" type="button" class="ex csv">CSV</button>
+          <button id="btnJson" type="button" class="ex copy">JSON</button>
+          <button id="btnCopy" type="button" class="ex copy">Copy</button>
+          <button id="btnClear" type="button" class="ex clear">Clear</button>
+        </div>
+      </main>
+
+      <footer class="ftr">
+        <span>Powered by Advance Toolkit • © 2026 <a href="https://www.linkedin.com/in/bikash-ahammed-b351b7443" target="_blank" rel="noopener noreferrer">Bikash Ahammed</a></span>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
