@@ -145,6 +145,12 @@ echo "==> Verifying APK signature..."
 "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$OUT_APK" | grep -E "Verifies|v2 scheme|v3 scheme"
 "$BUILD_TOOLS_DIR/aapt2" dump badging "$OUT_APK" | head -n 5
 
+# Keep the uploaded artifact limited to the APK from this build.
+find "$ROOT_DIR/android-build" -maxdepth 1 -type f \
+  -name 'advance-toolkit-v*.apk' \
+  ! -name "$(basename "$OUT_APK")" \
+  -delete
+
 # Clean up temporary build workspace & any CI-generated keystore
 rm -rf "$WORK"
 
